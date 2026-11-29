@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="788" height="1400" viewBox="0 0 788 1400">
+  <defs>
+    <mask id="outside-doorway" x="0" y="0" width="788" height="1400" maskUnits="userSpaceOnUse" style="mask-type: luminance">
+      <rect width="788" height="1400" fill="#fff" />
+      <path
+        d="M394 175 456 187 525 236 593 334 644 481 672 652 678 812 678 1400 110 1400 110 812 116 652 144 481 195 334 263 236 331 187Z"
+        fill="#000"
+      />
+    </mask>
+  </defs>
+  <rect width="788" height="1400" fill="#fff" mask="url(#outside-doorway)" />
+</svg>

@@ -64,5 +64,5 @@
 <rect x="331" y="1318" width="279" height="276" rx="40" fill="#41D9D0" fill-opacity=".075" stroke="#53E6D5" stroke-width="6"/>
 <rect x="337" y="1324" width="48" height="30" rx="8" fill="#0A1D33" fill-opacity=".92"/><text x="361" y="1346" text-anchor="middle" fill="#F7FBFF" font-family="Arial,sans-serif" font-size="16" font-weight="700">31</text>
 <g filter="url(#shadow)"><rect x="622" y="1330" width="338" height="42" rx="12" fill="#0A1D33" fill-opacity=".92" stroke="#53E6D5" stroke-width="2"/><text x="638" y="1358" fill="#F7FBFF" font-family="Arial,sans-serif" font-size="20" font-weight="700">T4  КАЖДЫЙ МЕШОЧЕК</text></g>
-<text x="85" y="1636" fill="#F7FBFF" font-family="Arial,sans-serif" font-size="18" stroke="#0A1D33" stroke-width="6" paint-order="stroke">31 независимая зона: номер мешочка = ID задания</text>
+<text x="85" y="1636" fill="#F7FBFF" font-family="Arial,sans-serif" font-size="18" stroke="#0A1D33" stroke-width="6" paint-order="stroke">Прошедшие: обычный цвет, открыты; будущие: приглушены; голубая галочка = выполнено</text>
 </svg>

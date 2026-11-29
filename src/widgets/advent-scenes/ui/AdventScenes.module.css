@@ -1,0 +1,1545 @@
+@font-face {
+  font-family: 'Pattaya';
+  src: url('../../../shared/assets/fonts/Pattaya-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #09264d;
+  isolation: isolate;
+}
+
+.roomReveal {
+  animation: roomReveal 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.doorOpeningBackground {
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.48s ease-out;
+}
+
+.doorOpeningBackgroundVisible {
+  opacity: 1;
+}
+
+.letterScene {
+  animation: letterSceneReveal 0.58s ease-out both;
+}
+
+.roomTransitionCurtain {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgb(5 24 43 / 68%), rgb(3 14 29 / 88%));
+  opacity: 0.38;
+  animation: roomCurtainReveal 0.95s ease-out forwards;
+  pointer-events: none;
+}
+
+.treeLights {
+  position: absolute;
+  z-index: 2;
+  top: 4%;
+  right: 0;
+  width: 31%;
+  height: 68%;
+  pointer-events: none;
+}
+
+.treeLight {
+  position: absolute;
+  display: block;
+  width: clamp(4px, 0.8vw, 8px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffde8 0 20%, #ffe39a 48%, rgb(255 195 91 / 10%) 78%);
+  box-shadow: 0 0 5px 2px rgb(255 222 137 / 70%), 0 0 12px 4px rgb(255 173 67 / 32%);
+  opacity: 0.36;
+  transform: scale(0.72);
+  animation: treeLightTwinkle 2.6s ease-in-out infinite;
+}
+
+.roomCandleGlow {
+  position: absolute;
+  z-index: 1;
+  top: 11.6%;
+  width: 7%;
+  height: 5.4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(255 234 175 / 68%) 0%, rgb(255 183 73 / 38%) 35%, rgb(255 143 34 / 15%) 58%, transparent 76%);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  opacity: 0.68;
+  pointer-events: none;
+  animation: roomCandleGlowFlicker 3.1s ease-in-out infinite;
+}
+
+.roomCandleGlowLeft {
+  left: 36.1%;
+  animation-delay: -0.7s;
+  animation-duration: 2.8s;
+}
+
+.roomCandleGlowRight {
+  left: 40%;
+  top: 10.4%;
+  animation-delay: -1.9s;
+  animation-duration: 3.4s;
+}
+
+.roomFireplaceFlame {
+  position: absolute;
+  z-index: 0;
+  top: 34.3%;
+  left: 10.4%;
+  width: 20.3%;
+  height: 8.6%;
+  background-image:
+    radial-gradient(ellipse at 50% 68%, rgb(255 127 16 / 38%) 0%, rgb(255 107 0 / 22%) 42%, transparent 78%),
+    url('../../../shared/assets/generated/scene-02-fireplace-flames-sprite.png');
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, 900% 100%;
+  filter: brightness(1.16) saturate(1.08);
+  mix-blend-mode: screen;
+  animation: roomFireplaceFlameFrames 1.35s steps(8, end) infinite;
+  pointer-events: none;
+}
+
+.musicToggle {
+  position: absolute;
+  z-index: 5;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #d6a842;
+  border-radius: 50%;
+  background: rgb(255 249 231 / 92%);
+  box-shadow: 0 3px 12px rgb(5 22 47 / 35%);
+  color: #28314e;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff1bd;
+    outline-offset: 3px;
+  }
+}
+
+.musicPlaying {
+  background: #fff0bf;
+}
+
+.calendarMusicToggle {
+  right: max(16px, env(safe-area-inset-right));
+  left: auto;
+}
+
+.roomMusicToggle {
+  top: auto;
+  right: auto;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+}
+
+.background {
+  position: absolute;
+  z-index: -3;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  transform: translate3d(var(--motion-x, 0), var(--motion-y, 0), 0) scale(1.02);
+  transition: transform 0.2s ease-out;
+}
+
+.staticBackground {
+  transform: scale(1.02);
+  transition: none;
+}
+
+.calendarBackground {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+  transition: none;
+}
+
+.fireplaceGlow {
+  position: absolute;
+  z-index: -2;
+  top: 82%;
+  left: 85%;
+  width: 12%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(255 126 27 / 48%), rgb(255 99 15 / 20%) 40%, transparent 74%);
+  filter: blur(5px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.fireplaceFlame {
+  position: absolute;
+  z-index: -1;
+  top: 69%;
+  left: 70%;
+  width: 35%;
+  height: 23.1%;
+  object-fit: fill;
+  clip-path: polygon(
+    66% 60%, 70% 62%, 74% 68%, 77% 75%, 79% 83%, 80% 90%, 78% 93%,
+    47% 93%, 42% 89%, 43% 83%, 46% 76%, 49% 69%, 53% 64%, 58% 60%, 62% 58%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.calendarOrnament {
+  position: absolute;
+  z-index: -2;
+  top: 22%;
+  right: 13%;
+  bottom: 11%;
+  left: 13%;
+  background-image: url('../../../shared/assets/generated/calendar-gold-ornament.svg');
+  background-position: center;
+  background-size: 185px 185px;
+  filter: drop-shadow(0 0 5px rgb(243 197 92 / 58%))
+    drop-shadow(0 0 11px rgb(239 182 64 / 26%));
+  mix-blend-mode: screen;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.calendarLanternGlow {
+  position: absolute;
+  z-index: 0;
+  top: 4%;
+  width: 15%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    rgb(255 241 171 / 44%) 0,
+    rgb(255 205 92 / 20%) 24%,
+    rgb(255 185 64 / 8%) 44%,
+    transparent 70%
+  );
+  filter: drop-shadow(0 0 8px rgb(255 207 105 / 38%));
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: calendarLanternSwing 3.6s ease-in-out infinite;
+}
+
+.calendarLanternGlowLeft {
+  left: 2%;
+  animation-duration: 3.2s;
+}
+
+.calendarLanternSprite {
+  position: absolute;
+  z-index: 1;
+  top: 3.2%;
+  left: -0.6%;
+  width: 14%;
+  height: 14.7%;
+  object-fit: fill;
+  filter: drop-shadow(0 0 6px rgb(255 188 73 / 46%));
+  transform-origin: 50% 0;
+  animation: lanternPendulum 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.calendarLanternGlowRight {
+  top: 12.8%;
+  right: 0;
+  width: 8%;
+  height: 8%;
+  animation-delay: -1.6s;
+  animation-duration: 3.2s;
+}
+
+.calendarLanternSpriteRight {
+  position: absolute;
+  z-index: 1;
+  top: 11.7%;
+  left: 92.6%;
+  width: 7%;
+  height: 10.7%;
+  object-fit: fill;
+  filter: drop-shadow(0 0 4px rgb(255 188 73 / 42%));
+  transform-origin: 50% 0;
+  animation: lanternPendulum 3.2s ease-in-out -1.6s infinite;
+  pointer-events: none;
+}
+
+.calendarLanternGlowWindow {
+  top: 45%;
+  left: 92.3%;
+  width: 7.5%;
+  height: 9%;
+  animation-delay: -0.8s;
+  animation-duration: 3.2s;
+}
+
+.calendarLanternSpriteWindow {
+  position: absolute;
+  z-index: 1;
+  top: 45%;
+  left: 92.6%;
+  width: 7%;
+  height: 9%;
+  object-fit: fill;
+  filter: drop-shadow(0 0 4px rgb(255 188 73 / 42%));
+  transform-origin: 50% 0;
+  animation: lanternPendulum 3.2s ease-in-out -0.8s infinite;
+  pointer-events: none;
+}
+
+.calendarTransitionBackdrop {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: rgb(3 15 34 / 36%);
+  animation: calendarBlurIn 0.32s ease-out both;
+  pointer-events: none;
+}
+
+.calendarOpening .background {
+  filter: blur(5px) brightness(0.68);
+  transition: filter 0.32s ease-out;
+}
+
+.calendarOpening .calendarOrnament {
+  filter: blur(5px) brightness(0.68);
+  transition: filter 0.32s ease-out;
+}
+
+.calendarOpening .fireplaceFlame {
+  visibility: hidden;
+}
+
+.calendarOpening .fireplaceGlow {
+  opacity: 0;
+}
+
+.calendarOpening .calendarLanternGlow,
+.calendarOpening .calendarLanternSprite,
+.calendarOpening .calendarLanternSpriteRight,
+.calendarOpening .calendarLanternSpriteWindow {
+  animation-play-state: paused;
+  visibility: hidden;
+}
+
+.calendarOpening .calendar .heading,
+.calendarOpening .calendarPaimon,
+.calendarOpening .sparkles {
+  filter: blur(8px) brightness(0.62);
+  opacity: 0.62;
+  transition: filter 0.45s ease-out, opacity 0.45s ease-out;
+}
+
+.calendarOpening .sparkles {
+  z-index: 1;
+}
+
+.doorTransitionCurtain {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  background: rgb(4 17 32 / 76%);
+  opacity: 0;
+  transition: opacity 0.52s ease-in;
+  pointer-events: none;
+}
+
+.doorSceneOpening .doorTransitionCurtain {
+  opacity: 0.38;
+}
+
+.outdoorSnowfall {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.outdoorSnowfallMasked {
+  -webkit-mask-image: url('./doorway-outdoor-mask.svg');
+  mask-image: url('./doorway-outdoor-mask.svg');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.outdoorSnowfallNear {
+  z-index: 2;
+}
+
+.lanternGlow {
+  position: absolute;
+  z-index: 3;
+  top: 4.5%;
+  width: 30%;
+  height: 23%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgb(255 245 199 / 66%) 0%,
+    rgb(255 218 135 / 46%) 28%,
+    rgb(255 181 75 / 26%) 54%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 16px rgb(255 198 91 / 74%));
+  opacity: 0.36;
+  transform: scale(0.94);
+  animation: lanternBrighten 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lanternShade {
+  position: absolute;
+  z-index: 2;
+  top: 4.5%;
+  width: 30%;
+  height: 23%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgb(5 14 26 / 32%) 0%,
+    rgb(5 14 26 / 24%) 38%,
+    rgb(5 14 26 / 10%) 62%,
+    transparent 76%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.56;
+  animation: lanternDim 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lanternGlow,
+.lanternShade {
+  translate: calc(var(--motion-x, 0px) * 0.9) calc(var(--motion-y, 0px) * 0.9);
+  transition: translate 0.2s ease-out;
+}
+
+.leftLanternGlow,
+.leftLanternShade {
+  left: -8.5%;
+}
+
+.rightLanternGlow,
+.rightLanternShade {
+  right: -8.5%;
+  animation-delay: -1.15s;
+}
+
+.doorLantern {
+  position: absolute;
+  z-index: 3;
+  top: 5.5%;
+  height: 16%;
+  width: auto;
+  max-width: 12%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgb(255 194 78 / 48%));
+  transform-origin: 50% 3%;
+  animation: doorLanternSwing 5.2s ease-in-out infinite;
+  translate: calc(var(--motion-x, 0px) * 0.9) calc(var(--motion-y, 0px) * 0.9);
+  transition: translate 0.2s ease-out;
+  pointer-events: none;
+}
+
+.leftDoorLantern {
+  left: 0.8%;
+}
+
+.rightDoorLantern {
+  right: 0.8%;
+  animation-delay: -2.6s;
+}
+
+.doorAssembly {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: 88% 50%;
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), filter 0.32s ease;
+}
+
+.door {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 97%;
+  height: 98%;
+  object-fit: fill;
+  top: -20px;
+}
+
+.doorOpening {
+  filter: brightness(0.76);
+  transform: perspective(1000px) rotateY(62deg) scaleX(0.92);
+}
+
+.fallingSnow {
+  --snow-travel: 28%;
+  position: absolute;
+  top: -100%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% var(--snow-travel);
+  pointer-events: none;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snowfallFar {
+  z-index: 0;
+  opacity: 0.42;
+  filter: brightness(1.35) contrast(1.2);
+  animation-duration: 24s;
+}
+
+.snowfallNear {
+  --snow-travel: 32.4%;
+  z-index: 2;
+  opacity: 0.72;
+  filter: brightness(1.4) contrast(1.25) drop-shadow(0 0 2px rgb(255 255 255 / 62%));
+  background-size: 115% var(--snow-travel);
+  animation-duration: 14s;
+}
+
+.letterSnowfallNear {
+  --snow-travel: 43.6%;
+  z-index: 4;
+  opacity: 0.68;
+  background-size: 155% var(--snow-travel);
+}
+
+.calendarSnowfall {
+  --snow-travel: 20.8%;
+  z-index: -1;
+  right: 13%;
+  left: 13%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.calendarSnowfallFar {
+  opacity: 0.32;
+  filter: brightness(1.5) contrast(1.25);
+  animation-duration: 24s;
+}
+
+.calendarSnowfallNear {
+  --snow-travel: 21.8%;
+  background-size: 105% var(--snow-travel);
+  opacity: 0.46;
+  filter: brightness(1.55) contrast(1.3) drop-shadow(0 0 2px rgb(255 255 255 / 70%));
+  animation-duration: 17s;
+}
+
+.handleButton {
+  position: absolute;
+  z-index: 2;
+  top: 43%;
+  left: 8%;
+  display: grid;
+  width: 18%;
+  height: 26%;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: not-allowed;
+  opacity: 0.68;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid #fff1bd;
+    outline-offset: 2px;
+  }
+}
+
+.handleEnabled {
+  cursor: pointer;
+  opacity: 1;
+  filter: drop-shadow(0 0 11px rgb(255 225 140 / 90%));
+  animation: handleGlow 1.6s ease-in-out infinite;
+}
+
+.handleTurning {
+  animation: handleTurn 0.28s ease-in-out forwards;
+}
+
+.handle {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transform-origin: 50% 45%;
+}
+
+.speech {
+  position: absolute;
+  z-index: 3;
+  top: calc(31% + 45px);
+  right: 4%;
+  display: flex;
+  width: min(calc(46% + 4px), 424px);
+  height: clamp(116px, calc(14.5% + 4px), 144px);
+  align-items: center;
+  padding: 0;
+  color: #28314e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(11px, 2.4vw, 13px);
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.speechFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.speechVisible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms ease;
+}
+
+.speechFading {
+  opacity: 0;
+  visibility: visible;
+  transition: opacity 220ms ease;
+}
+
+.speech p {
+  position: absolute;
+  inset: 16% 13% 20%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: clamp(9px, 1.8vw, 11px);
+  line-height: 1.15;
+}
+
+.speechText {
+  display: block;
+  width: 100%;
+}
+
+.speechCharacter {
+  animation: speechCharacterAppear 170ms ease-out both;
+}
+
+@keyframes speechCharacterAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.roomVenti {
+  position: absolute;
+  z-index: 2;
+  right: 10%;
+  bottom: 40.5%;
+  height: 34%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 9px rgb(3 12 28 / 48%));
+  pointer-events: none;
+}
+
+.roomVentiCanvas {
+  opacity: 0;
+}
+
+.roomVentiCanvasReady {
+  opacity: 1;
+}
+
+.roomDialogue {
+  position: absolute;
+  z-index: 3;
+  top: 12%;
+  right: 4%;
+  display: flex;
+  width: min(calc(46% + 4px), 424px);
+  height: clamp(116px, calc(14.5% + 4px), 144px);
+  align-items: center;
+  padding: 0;
+  color: #28314e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(9px, 1.8vw, 11px);
+  line-height: 1.15;
+  animation: letterAppear 0.32s ease-out both;
+}
+
+.roomDialogue p {
+  position: absolute;
+  inset: 16% 13% 20%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.roomDialogueText {
+  display: block;
+  width: 100%;
+}
+
+.envelopeButton {
+  position: absolute;
+  z-index: 2;
+  bottom: 7%;
+  left: 10%;
+  display: grid;
+  width: 80%;
+  height: 27%;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  translate: calc(var(--motion-x, 0px) * 0.45) calc(var(--motion-y, 0px) * 0.45);
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease, translate 0.2s ease;
+
+  &:hover {
+    filter: drop-shadow(0 0 14px rgb(92 214 255 / 82%));
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  &:focus-visible {
+    border-radius: 20px;
+    outline: 3px solid #fff1bd;
+    outline-offset: 2px;
+  }
+
+  &:disabled:not(.envelopeOpening) {
+    cursor: default;
+  }
+
+  &:disabled:not(.envelopeOpening):hover {
+    filter: none;
+    transform: none;
+  }
+}
+
+.envelopeOpening {
+  filter: drop-shadow(0 0 22px rgb(255 227 154 / 95%));
+  transform: scale(1.08) translateY(-8px);
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 12px rgb(2 11 29 / 45%));
+}
+
+.envelopePromptVisible .envelope {
+  animation: envelopeGlow 2.6s ease-in-out infinite;
+}
+
+.envelopeShimmer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 40%,
+    rgb(255 255 239 / 18%) 45%,
+    rgb(255 255 255 / 86%) 50%,
+    rgb(255 230 168 / 58%) 54%,
+    transparent 60%
+  );
+  background-repeat: no-repeat;
+  background-size: 250% 100%;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: url('../../../shared/assets/generated/envelope-sprite.png');
+  mask-image: url('../../../shared/assets/generated/envelope-sprite.png');
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.envelopePromptVisible .envelopeShimmer {
+  animation: envelopeShimmer 2.8s ease-in-out infinite;
+}
+
+.letterCard {
+  position: absolute;
+  z-index: 3;
+  isolation: isolate;
+  inset: 6% 6% 4%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5% 6% 4%;
+  border: 2px solid #c99e4a;
+  border-radius: 32px;
+  background: linear-gradient(145deg, rgb(255 251 239 / 97%), rgb(238 220 181 / 95%));
+  box-shadow: 0 12px 38px rgb(4 15 34 / 48%), inset 0 0 0 5px rgb(255 255 255 / 35%);
+  color: #382d2c;
+  animation: letterAppear 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.letterFrame {
+  position: absolute;
+  z-index: 5;
+  top: 0.5%;
+  left: 0.5%;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.letterOrnament {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #a77d32;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.letterCard > :not(.letterOrnament) {
+  position: relative;
+  z-index: 1;
+}
+
+.letterCopy {
+  min-height: 0;
+  padding: 26px 2%;
+  transform: translateY(2px);
+  color: #443633;
+  font-family: 'Pattaya', cursive;
+  font-size: clamp(16px, 4.7vw, 22px);
+  line-height: 1.28;
+
+  p {
+    margin: 0 0 0.35em;
+  }
+}
+
+.signature {
+  color: #174b78;
+  text-align: right;
+}
+
+.letterGreeting {
+  color: #174b78;
+}
+
+.giftIllustration {
+  display: block;
+  flex: 0 0 auto;
+  width: min(67%, 248px);
+  max-height: clamp(68px, 10.5svh, 100px);
+  margin-inline: auto;
+  overflow: visible;
+  filter: drop-shadow(0 5px 7px rgb(81 64 31 / 20%));
+}
+
+.startButton {
+  position: relative;
+  align-self: center;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 420px);
+  max-width: 100%;
+  margin-bottom: 24px;
+  min-height: 56px;
+  padding: 10px 54px;
+  border: 2px solid #E8B54A;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    #127D98 0%,
+    #064B63 45%,
+    #032D40 100%
+  );
+  box-shadow: 0 4px 12px rgb(34 29 21 / 22%), inset 0 0 0 2px rgb(255 255 255 / 48%);
+  color: #FFF1D2;
+  cursor: pointer;
+  font-family: 'Pattaya', cursive;
+  font-size: 20px;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+  animation: startButtonGlow 2.5s ease-in-out infinite;
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    inset: 4px;
+    border: 1px solid rgb(232 181 74 / 58%);
+    border-radius: 10px;
+    content: '';
+    pointer-events: none;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #E8B54A;
+    box-shadow: -34px 0 0 -1px #E8B54A, 34px 0 0 -1px #E8B54A;
+    content: '';
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  span {
+    position: relative;
+    z-index: 3;
+  }
+
+  .startButtonStar {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    filter: drop-shadow(0 0 4px rgb(255 218 130 / 45%));
+  }
+
+  .startButtonSnowflakes {
+    position: absolute;
+    top: 2px;
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    pointer-events: none;
+
+    img {
+      display: block;
+      width: 21px;
+      height: 21px;
+      opacity: 0.82;
+    }
+
+    img + img {
+      width: 16px;
+      height: 16px;
+      margin-top: 7px;
+    }
+  }
+
+  .startButtonSnowflakesLeft {
+    left: 8px;
+  }
+
+  .startButtonSnowflakesRight {
+    right: 8px;
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-3px) scale(1.025);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #E8B54A;
+    outline-offset: 3px;
+  }
+}
+
+.sparkles {
+  position: absolute;
+  z-index: 4;
+  top: 8%;
+  left: -14%;
+  width: 34%;
+  height: 28%;
+  object-fit: contain;
+  opacity: 0.42;
+  translate: calc(var(--motion-x, 0px) * 1.6) calc(var(--motion-y, 0px) * 1.6);
+  pointer-events: none;
+  animation: sparkleDrift 10s ease-in-out infinite alternate;
+}
+
+.calendarPaimon {
+  position: absolute;
+  z-index: 2;
+  bottom: 3%;
+  left: 1%;
+  height: 19%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 7px rgb(2 12 32 / 45%));
+  translate: calc(var(--motion-x, 0px) * 1.25) calc(var(--motion-y, 0px) * 1.25);
+  transition: translate 0.2s ease-out;
+  animation: paimonFloat 3.6s ease-in-out infinite;
+}
+
+.finale {
+  background: #071e40;
+}
+
+.finaleArtwork {
+  position: absolute;
+  z-index: -4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+.finaleCharacters {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  transform: translate(-8%, -70px);
+  pointer-events: none;
+}
+
+.finaleCharacters img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.finaleForeground {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.finaleGreeting {
+  position: absolute;
+  z-index: 1;
+  top: 68.5%;
+  left: 11%;
+  display: flex;
+  width: 78%;
+  height: 14%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: #800d0d;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(10px, 3.2cqw, 19px);
+  font-weight: 700;
+  line-height: 1.22;
+  text-align: center;
+  pointer-events: none;
+}
+
+.finaleGreetingLine {
+  display: block;
+  white-space: nowrap;
+}
+
+.finaleGreetingLetter {
+  display: inline-block;
+  color: #800d0d;
+  opacity: 0;
+  text-shadow: 0 0 12px rgb(255 215 125 / 88%), 0 0 24px rgb(255 190 70 / 56%);
+  transform: translateY(5px);
+}
+
+.finaleGreetingVisible .finaleGreetingLetter {
+  animation: finaleGreetingReveal 650ms ease-out both;
+}
+
+@keyframes finaleGreetingReveal {
+  0% {
+    color: #ffe4a0;
+    opacity: 0;
+    text-shadow: 0 0 12px rgb(255 215 125 / 88%), 0 0 24px rgb(255 190 70 / 56%);
+    transform: translateY(5px);
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  100% {
+    color: #800d0d;
+    opacity: 1;
+    text-shadow: 0 0 0 rgb(255 215 125 / 0%);
+    transform: translateY(0);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes handleGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgb(255 225 140 / 65%));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 15px rgb(255 225 140 / 100%));
+  }
+}
+
+@keyframes handleTurn {
+  100% {
+    transform: rotate(-5deg) translateY(1px);
+  }
+}
+
+@keyframes lanternBrighten {
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 0.96;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes lanternDim {
+  0%,
+  100% {
+    opacity: 0.56;
+  }
+
+  50% {
+    opacity: 0.06;
+  }
+}
+
+@keyframes doorLanternSwing {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes treeLightTwinkle {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.72);
+  }
+
+  48% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+
+  70% {
+    opacity: 0.62;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes roomCandleGlowFlicker {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.9);
+  }
+
+  24% {
+    opacity: 0.68;
+    transform: scale(1.03);
+  }
+
+  47% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+
+  73% {
+    opacity: 0.82;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes paimonFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.97;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes envelopeGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 9px 12px rgb(2 11 29 / 45%)) drop-shadow(0 0 7px rgb(255 224 142 / 44%));
+  }
+
+  50% {
+    filter: drop-shadow(0 9px 12px rgb(2 11 29 / 45%)) drop-shadow(0 0 17px rgb(255 220 130 / 92%))
+      drop-shadow(0 0 28px rgb(93 224 240 / 46%));
+  }
+}
+
+@keyframes envelopeShimmer {
+  0% {
+    opacity: 0;
+    background-position: 0% center;
+  }
+
+  16% {
+    opacity: 0.85;
+  }
+
+  58% {
+    opacity: 0.85;
+    background-position: 100% center;
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    background-position: 100% center;
+  }
+}
+
+@keyframes startButtonGlow {
+  0%,
+  100% {
+    box-shadow: 0 4px 12px rgb(34 29 21 / 22%), 0 0 8px rgb(255 218 130 / 26%);
+    text-shadow: 0 0 0 transparent;
+  }
+
+  50% {
+    box-shadow: 0 4px 14px rgb(34 29 21 / 28%), 0 0 22px rgb(255 218 130 / 76%);
+    text-shadow: 0 0 8px rgb(255 239 193 / 58%);
+  }
+}
+
+@keyframes letterSceneReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes roomReveal {
+  from {
+    filter: brightness(0.78);
+    opacity: 0;
+  }
+
+  to {
+    filter: brightness(1);
+    opacity: 1;
+  }
+}
+
+@keyframes roomCurtainReveal {
+  from {
+    opacity: 0.38;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes calendarBlurIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes roomFireplaceFlameFrames {
+  from {
+    background-position: center, 0 0;
+  }
+
+  to {
+    background-position: center, 100% 0;
+  }
+}
+
+@keyframes sparkleDrift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+
+  to {
+    transform: translate3d(10px, 8px, 0) rotate(5deg);
+  }
+}
+
+@keyframes snowfall {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(var(--snow-travel));
+  }
+}
+
+@keyframes calendarLanternSwing {
+  0%,
+  100% {
+    transform: translate(-4px, 0) rotate(-2.2deg);
+    opacity: 0.28;
+    filter: drop-shadow(0 0 3px rgb(255 207 105 / 20%));
+  }
+
+  36% {
+    transform: translate(0, 1px) rotate(0);
+    opacity: 0.72;
+    filter: drop-shadow(0 0 7px rgb(255 207 105 / 45%));
+  }
+
+  58% {
+    transform: translate(2px, 1px) rotate(1.1deg);
+    opacity: 0.34;
+    filter: drop-shadow(0 0 4px rgb(255 207 105 / 24%));
+  }
+
+  82% {
+    transform: translate(4px, 2px) rotate(2.2deg);
+    opacity: 0.96;
+    filter: drop-shadow(0 0 12px rgb(255 207 105 / 64%));
+  }
+}
+
+@keyframes lanternPendulum {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  25%,
+  75% {
+    transform: rotate(0);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@media (min-width: 620px) {
+  .speech,
+  .roomDialogue {
+    width: min(calc(39% + 4px), 264px);
+    height: 116px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roomReveal {
+    animation: none;
+  }
+
+  .letterScene,
+  .letterCard {
+    animation: none;
+  }
+
+  .envelopePromptVisible .envelope {
+    animation: none;
+    filter: drop-shadow(0 9px 12px rgb(2 11 29 / 45%)) drop-shadow(0 0 17px rgb(255 220 130 / 72%));
+  }
+
+  .envelopePromptVisible .envelopeShimmer {
+    display: none;
+  }
+
+  .roomTransitionCurtain {
+    animation-duration: 0.3s;
+  }
+
+  .calendarTransitionBackdrop {
+    animation: none;
+  }
+
+  .doorTransitionCurtain {
+    transition-duration: 0.3s;
+  }
+
+  .treeLight {
+    animation: none;
+    opacity: 0.65;
+    transform: none;
+  }
+
+  .speechCharacter {
+    animation: none;
+  }
+
+  .roomCandleGlow {
+    animation: none;
+    opacity: 0.58;
+  }
+
+  .background,
+  .doorOpeningBackground,
+  .doorAssembly,
+  .door,
+  .letterCard,
+  .roomDialogue,
+  .handleButton,
+  .envelopeButton,
+  .startButton {
+    transition: none;
+  }
+
+  .musicToggle {
+    transition: none;
+  }
+
+  .startButton {
+    animation: none;
+    box-shadow: 0 4px 14px rgb(34 29 21 / 28%), 0 0 16px rgb(255 218 130 / 62%);
+  }
+
+  .handleEnabled,
+  .envelopeButton,
+  .calendarPaimon,
+  .calendarLanternGlow,
+  .calendarLanternSprite,
+  .calendarLanternSpriteRight,
+  .calendarLanternSpriteWindow,
+  .sparkles {
+    animation: none;
+    translate: none;
+    scale: none;
+    rotate: none;
+    transition: none;
+  }
+
+  .doorLantern {
+    animation: none;
+    transform: none;
+    translate: none;
+    transition: none;
+  }
+
+  .lanternGlow {
+    animation: none;
+    opacity: 0.68;
+    transform: none;
+    translate: none;
+  }
+
+  .lanternShade {
+    animation: none;
+    opacity: 0.16;
+    translate: none;
+  }
+
+  .roomFireplaceFlame {
+    animation: none;
+    background-position: center, 0 0;
+  }
+
+  .finaleGreetingVisible .finaleGreetingLetter {
+    animation: none;
+    color: #800d0d;
+    opacity: 1;
+    text-shadow: none;
+    transform: none;
+  }
+
+}

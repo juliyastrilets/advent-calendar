@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none" preserveAspectRatio="none">
+  <defs>
+    <filter id="crystalGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Very light alchemical seal behind the writing area. -->
+  <g stroke="#b58a3d" stroke-width="2.4" opacity=".18">
+    <circle cx="680" cy="515" r="220"/>
+    <circle cx="680" cy="515" r="194" stroke-dasharray="3 8"/>
+    <circle cx="680" cy="515" r="148"/>
+    <circle cx="680" cy="515" r="126" stroke-dasharray="2 7"/>
+    <path d="M680 295v440m-220-220h440M524 359l312 312m0-312L524 671"/>
+    <path d="m680 347 152 168-152 168-152-168 152-168Z"/>
+    <path d="m680 397 108 118-108 118-108-118 108-118Z"/>
+    <path d="m680 423 28 64 70 8-52 47 15 68-61-36-61 36 15-68-52-47 70-8 28-64Z"/>
+    <path d="M680 295l14 34-14 35-14-35 14-34Zm0 440 14-34-14-35-14 35 14 34ZM460 515l34-14 35 14-35 14-34-14Zm440 0-34-14-35 14 35 14 34-14Z"/>
+    <circle cx="680" cy="515" r="18" fill="#d5b66d"/>
+    <circle cx="680" cy="515" r="7" fill="#fff8e5" stroke="none"/>
+  </g>
+
+  <!-- Fine constellation above Albedo's portrait. -->
+  <g stroke="#b58a3d" stroke-width="2.2" opacity=".7">
+    <path d="m168 250 47-34 42 25 44-50 36 27"/>
+    <circle cx="168" cy="250" r="4" fill="#fff7df"/>
+    <circle cx="215" cy="216" r="5" fill="#fff7df"/>
+    <circle cx="257" cy="241" r="3.5" fill="#fff7df"/>
+    <circle cx="301" cy="191" r="5" fill="#fff7df"/>
+    <circle cx="337" cy="218" r="3.5" fill="#fff7df"/>
+  </g>
+
+  <!-- Four-point gold stars and tiny lights at the paper margins. -->
+  <g fill="#c49a4d">
+    <path d="m108 184 6 17 17 6-17 6-6 17-6-17-17-6 17-6 6-17Zm792 185 5 14 14 5-14 5-5 14-5-14-14-5 14-5 5-14ZM112 745l5 14 14 5-14 5-5 14-5-14-14-5 14-5 5-14Zm777 118 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" opacity=".78"/>
+    <circle cx="148" cy="224" r="3" opacity=".65"/>
+    <circle cx="865" cy="345" r="2.5" opacity=".6"/>
+    <circle cx="152" cy="795" r="2.5" opacity=".55"/>
+    <circle cx="850" cy="840" r="3" opacity=".55"/>
+  </g>
+
+  <!-- Teal crystal stars echo the stones in the outer frame. -->
+  <g stroke="#c49a4d" stroke-width="2.5" filter="url(#crystalGlow)">
+    <path d="m880 235 18 27 27 18-27 18-18 27-18-27-27-18 27-18 18-27Z" fill="#087b88" opacity=".9"/>
+    <path d="m850 642 15 22 22 15-22 15-15 22-15-22-22-15 22-15 15-22Z" fill="#087b88" opacity=".88"/>
+  </g>
+  <g stroke="#d8fbf5" stroke-width="2" opacity=".9">
+    <path d="M880 247v62m-31-31h62M850 655v48m-24-24h48"/>
+  </g>
+
+  <!-- Thin engraved snowflakes, kept close to the parchment edges. -->
+  <g stroke-linecap="round" stroke-width="2.2" opacity=".48">
+    <g stroke="#b7dce5">
+      <path d="M154 350v48m-21-38 42 28m0-28-42 28m21-10-13-5 3-12m10 17 13-5-3-12m-24-7 13 5-3 12m17-17-13 5 3 12Z"/>
+      <path d="M866 775v42m-18-34 36 26m0-26-36 26m18-9-11-4 3-10m8 14 11-4-3-10m-21-6 11 4-3 10m14-14-11 4 3 10Z"/>
+    </g>
+    <g stroke="#d8bd7a">
+      <path d="M938 302v34m-15-27 30 20m0-20-30 20m15-8-9-3 2-8m7 11 9-3-2-8m-17-5 9 3-2 8m10-11-9 3 2 8Z"/>
+    </g>
+  </g>
+</svg>

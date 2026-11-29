@@ -1,0 +1,11 @@
+.canvas {
+  position: absolute;
+  z-index: -2;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+

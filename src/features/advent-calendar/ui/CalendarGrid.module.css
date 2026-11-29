@@ -1,0 +1,317 @@
+@font-face {
+  font-family: 'Isabella-Decor';
+  src: url('../../../shared/assets/fonts/Isabella-Decor.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.calendar {
+  position: absolute;
+  inset: 0;
+  color: #f8f1df;
+}
+
+.heading {
+  position: absolute;
+  top: 9.5%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  text-shadow: 0 2px 7px rgb(3 13 36 / 70%);
+}
+
+.title {
+  margin: 0;
+  color: #fff;
+  font-family: 'Isabella-Decor', cursive;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-shadow:
+    0 0 2px #f6e1aa,
+    0 0 8px rgb(230 183 93 / 80%),
+    0 0 16px rgb(191 130 43 / 62%),
+    0 2px 6px rgb(3 13 36 / 80%);
+  transform: scaleX(1.15);
+}
+
+.days {
+  position: absolute;
+  top: 22%;
+  left: 6%;
+  display: grid;
+  width: 88%;
+  height: 51%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  column-gap: 2px;
+  row-gap: 8px;
+}
+
+.daysOpening .day:not(.opening) {
+  filter: blur(8px);
+  opacity: 0;
+  transition:
+    filter 0.45s ease-out,
+    opacity 0.45s ease-out,
+    visibility 0s linear 0.45s;
+  visibility: hidden;
+}
+
+.day {
+  position: relative;
+  display: grid;
+  width: min(100%, 22cqh);
+  aspect-ratio: 1;
+  min-width: 44px;
+  min-height: 44px;
+  align-self: center;
+  justify-self: center;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff7e4;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    z-index: 1;
+    transform: translateY(-3px) scale(1.06);
+    filter: drop-shadow(0 5px 8px rgb(3 13 36 / 55%));
+  }
+
+  &:focus-visible {
+    z-index: 2;
+    border-radius: 10px;
+    outline: 2px solid #fff0b9;
+    outline-offset: 1px;
+  }
+}
+
+.number {
+  position: absolute;
+  z-index: 2;
+  top: -3%;
+  left: 50%;
+  min-width: 1.5em;
+  color: #f5ce72;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(14px, 4vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  -webkit-text-stroke: 0.45px #513a16;
+  text-shadow: 0 1px 3px #081c36, 0 0 6px rgb(5 24 48 / 90%);
+  transform: translate(-50%, calc(-50% + 16px));
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  color: #e5f8ff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 6vw, 28px);
+  line-height: 1;
+  text-shadow: 0 1px 3px #08244a, 0 0 7px rgb(196 239 255 / 90%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pouchStack {
+  position: absolute;
+  inset: 0;
+  top: 16px;
+  bottom: -16px;
+  display: block;
+}
+
+.pouch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgb(4 14 37 / 45%));
+}
+
+.pouchOpenTransition {
+  animation: pouchUnfurl 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pouchCloseTransition {
+  animation: pouchFoldAway 0.72s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.future {
+  filter: grayscale(0.4) brightness(0.68);
+  cursor: not-allowed;
+}
+
+.past,
+.today {
+  filter: none;
+}
+
+.today .pouchStack {
+  animation: pouchFloat 2.8s ease-in-out infinite;
+}
+
+.completed {
+  position: absolute;
+  z-index: 3;
+  top: -2%;
+  right: 7%;
+  width: 26%;
+  height: auto;
+  filter: drop-shadow(0 1px 3px rgb(7 25 54 / 70%));
+}
+
+.opening {
+  z-index: 20;
+  transform-origin: center;
+  animation: pouchTravel 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.opening .pouchStack {
+  animation: pouchPress 0.15s ease-out both;
+}
+
+.opening.pouchOpening .pouchStack {
+  animation: none;
+}
+
+.opening.pouchOpening {
+  filter: drop-shadow(0 8px 18px rgb(2 12 32 / 58%));
+}
+
+.openingSparkles {
+  position: absolute;
+  z-index: 3;
+  top: -12%;
+  left: 5%;
+  width: 90%;
+  height: 86%;
+  object-fit: contain;
+  pointer-events: none;
+  animation: revealSparkles 1.05s ease-out 0.12s both;
+}
+
+@keyframes pouchTravel {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(var(--opening-x), var(--opening-y)) scale(1.25);
+  }
+}
+
+@keyframes pouchPress {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgb(255 220 139 / 0%));
+  }
+
+  35% {
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 10px rgb(255 220 139 / 90%));
+  }
+
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgb(255 220 139 / 0%));
+  }
+}
+
+@keyframes pouchUnfurl {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: brightness(0.9);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.025);
+    filter: brightness(1.16);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.04);
+  }
+}
+
+@keyframes pouchFoldAway {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes revealSparkles {
+  0% {
+    opacity: 0;
+    transform: translateY(4%) scale(0.92);
+  }
+
+  35% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-4%) scale(1.04);
+  }
+}
+
+@keyframes pouchFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day {
+    transition: none;
+  }
+
+  .daysOpening .day:not(.opening) {
+    transition: none;
+  }
+
+  .today .pouchStack {
+    animation: none;
+  }
+
+  .opening {
+    animation: none;
+    transform: translate(var(--opening-x), var(--opening-y)) scale(1.25);
+  }
+
+  .opening .pouchStack {
+    animation: none;
+    filter: none;
+  }
+
+  .opening .pouchOpenTransition,
+  .opening .pouchCloseTransition,
+  .openingSparkles {
+    animation: none;
+  }
+}
