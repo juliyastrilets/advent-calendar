@@ -62,6 +62,7 @@ import styles from './HomePage.module.css'
 
 type Screen = 'door' | 'room' | 'letter' | 'calendar' | 'finale' | 'closed'
 type NavigationState = { adventScreen?: Screen; taskDay?: number | null }
+const ADVENT_YEAR = 2026
 
 const paimonDialogue =
   'Привет! Вот и пришёл долгожданный декабрь. Тебя ждёт самый любимый праздник в году.'
@@ -93,7 +94,8 @@ function getCurrentCalendarDate(): CalendarDate {
 }
 
 function getInitialScreen(date: CalendarDate): Screen {
-  if (date.month < 12) return 'finale'
+  if (date.year > ADVENT_YEAR) return 'finale'
+  if (date.year !== ADVENT_YEAR) return 'closed'
   if (!isAdventCalendarAvailable(date)) return 'closed'
   if (date.day === 1 && readFirstDayTaskOpened(date.year)) return 'calendar'
   return date.day > 1 ? 'calendar' : 'door'
