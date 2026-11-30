@@ -173,6 +173,25 @@
   transition: none;
 }
 
+.doorBackground {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.doorBackgroundPlaceholder {
+  z-index: -3;
+  filter: blur(12px) brightness(0.76);
+  transition: opacity 180ms ease-out;
+}
+
+.doorSceneReady .doorBackgroundPlaceholder {
+  opacity: 0;
+}
+
+.doorBackgroundReady {
+  opacity: 1;
+}
+
 .calendarBackground {
   inset: 0;
   width: 100%;
@@ -589,8 +608,9 @@
   border-radius: 14px;
   background: transparent;
   cursor: not-allowed;
-  opacity: 0.68;
+  opacity: 0;
   transition: opacity 0.2s ease, filter 0.2s ease;
+  pointer-events: none;
 
   &:focus-visible {
     outline: 2px solid #fff1bd;
@@ -598,11 +618,16 @@
   }
 }
 
+.handleVisible {
+  opacity: 0.68;
+}
+
 .handleEnabled {
   cursor: pointer;
   opacity: 1;
   filter: drop-shadow(0 0 11px rgb(255 225 140 / 90%));
   animation: handleGlow 1.6s ease-in-out infinite;
+  pointer-events: auto;
 }
 
 .handleTurning {

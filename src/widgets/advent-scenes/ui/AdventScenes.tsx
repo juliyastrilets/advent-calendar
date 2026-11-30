@@ -8,7 +8,8 @@ import finaleNewYearBackground from '../../../shared/assets/generated/finale-sno
 import finaleCharactersAnimation from '../../../shared/assets/generated/finale-characters-toast-animation.webp'
 import finaleCharactersPoster from '../../../shared/assets/generated/finale-characters-toast-poster.png'
 import finaleTableForeground from '../../../shared/assets/generated/finale-table-foreground.png'
-import doorBackground from '../../../shared/assets/generated/scene-01-doorway-no-lanterns.png'
+import doorBackground from '../../../shared/assets/generated/scene-01-doorway-no-lanterns.jpg'
+import doorBackgroundPlaceholder from '../../../shared/assets/generated/scene-01-doorway-loading-placeholder.jpg'
 import doorOpeningBackground from '../../../shared/assets/generated/scene-01-door-opening-background-no-lanterns.png'
 import doorSprite from '../../../shared/assets/generated/scene-01-door-sprite.png'
 import handleSprite from '../../../shared/assets/generated/door-handle-sprite.png'
@@ -108,7 +109,10 @@ export function DoorScene({
   const doorCreakRef = useRef<HTMLAudioElement>(null)
   const [musicPlaying, setMusicPlaying] = useState(false)
   const [welcomeComplete, setWelcomeComplete] = useState(false)
+  const [isDoorBackgroundReady, setIsDoorBackgroundReady] = useState(false)
   const [isDoorImageReady, setIsDoorImageReady] = useState(false)
+  const [isHandleImageReady, setIsHandleImageReady] = useState(false)
+  const isDoorSceneReady = isDoorBackgroundReady && isDoorImageReady && isHandleImageReady
 
   const handlePaimonAnimationComplete = useCallback(() => {
     setWelcomeComplete(true)
@@ -180,16 +184,25 @@ export function DoorScene({
 
   return (
     <div
-      className={`${styles.scene} ${isOpening ? styles.doorSceneOpening : ''}`}
+      className={`${styles.scene} ${isOpening ? styles.doorSceneOpening : ''} ${isDoorSceneReady ? styles.doorSceneReady : ''}`}
       style={getMotionStyle(motion)}
     >
       <audio ref={musicRef} src={winterDoorMusic} loop preload="none" aria-hidden="true" />
       <audio ref={doorCreakRef} src={doorCreak} preload="none" aria-hidden="true" />
       <img
-        className={`${styles.background} ${styles.staticBackground}`}
+        className={`${styles.background} ${styles.staticBackground} ${styles.doorBackgroundPlaceholder}`}
+        src={doorBackgroundPlaceholder}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+      />
+      <img
+        className={`${styles.background} ${styles.staticBackground} ${styles.doorBackground} ${isDoorSceneReady ? styles.doorBackgroundReady : ''}`}
         src={doorBackground}
         alt=""
+        decoding="async"
         fetchPriority="high"
+        onLoad={() => setIsDoorBackgroundReady(true)}
       />
       {isOpening && (
         <img
@@ -220,7 +233,7 @@ export function DoorScene({
       <img className={`${styles.doorLantern} ${styles.rightDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
       <div className={`${styles.doorAssembly} ${isOpening ? styles.doorOpening : ''}`}>
         <img
-          className={`${styles.door} ${isDoorImageReady ? styles.doorReady : ''}`}
+          className={`${styles.door} ${isDoorSceneReady ? styles.doorReady : ''}`}
           src={doorSprite}
           alt=""
           decoding="async"
@@ -228,17 +241,19 @@ export function DoorScene({
           onLoad={() => setIsDoorImageReady(true)}
         />
         <button
-          className={`${styles.handleButton} ${isHandleEnabled && isDoorImageReady ? styles.handleEnabled : ''}`}
+          className={`${styles.handleButton} ${isDoorSceneReady ? styles.handleVisible : ''} ${isHandleEnabled && isDoorSceneReady ? styles.handleEnabled : ''}`}
           type="button"
           aria-label="Нажми на ручку двери"
-          disabled={!isHandleEnabled || !isDoorImageReady}
+          disabled={!isHandleEnabled || !isDoorSceneReady}
           onClick={handleDoorClick}
         >
           <img
             className={`${styles.handle} ${isOpening ? styles.handleTurning : ''}`}
             src={handleSprite}
             alt=""
+            decoding="async"
             fetchPriority="high"
+            onLoad={() => setIsHandleImageReady(true)}
           />
         </button>
       </div>
