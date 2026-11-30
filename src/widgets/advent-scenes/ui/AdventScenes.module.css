@@ -1162,6 +1162,7 @@
 .finaleGreetingLine {
   display: block;
   max-width: 100%;
+  opacity: 0;
   white-space: normal;
   text-wrap: balance;
 }
