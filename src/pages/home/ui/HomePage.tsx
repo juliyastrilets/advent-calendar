@@ -55,7 +55,7 @@ import {
   RoomScene,
 } from '../../../widgets/advent-scenes'
 import type { ParallaxOffset } from '../../../widgets/advent-scenes'
-import { TaskWindow } from '../../../widgets/task-window'
+import { TaskWindow, preloadTaskWindowFrame } from '../../../widgets/task-window'
 import roomMusic from '../../../shared/assets/generated/magical-christmas-vibe.mp3'
 import santaClausLaugh from '../../../shared/assets/generated/santa-claus-laugh.mp3'
 import styles from './HomePage.module.css'
@@ -158,9 +158,19 @@ export function HomePage() {
 
     if (!audio.paused) return
 
-    audio.volume = 0.28
-    void audio.play().catch(() => undefined)
+    const timer = window.setTimeout(() => {
+      audio.volume = 0.28
+      void audio.play().catch(() => undefined)
+    }, 1200)
+    return () => window.clearTimeout(timer)
   }, [screen, isRoomMusicEnabled, isSantaLaughPlaying])
+
+  useEffect(() => {
+    if (screen !== 'calendar') return
+
+    const timer = window.setTimeout(preloadTaskWindowFrame, 1200)
+    return () => window.clearTimeout(timer)
+  }, [screen])
 
   useEffect(() => {
     const refreshCalendarDate = () => {
@@ -603,7 +613,7 @@ export function HomePage() {
         ref={roomMusicRef}
         src={roomMusic}
         loop
-        preload="auto"
+        preload="none"
         onPlay={() => setIsRoomMusicPlaying(true)}
         onPause={() => setIsRoomMusicPlaying(false)}
         aria-hidden="true"
@@ -611,7 +621,7 @@ export function HomePage() {
       <audio
         ref={santaClausLaughRef}
         src={santaClausLaugh}
-        preload="auto"
+        preload="metadata"
         onEnded={handleSantaLaughEnded}
         aria-hidden="true"
       />

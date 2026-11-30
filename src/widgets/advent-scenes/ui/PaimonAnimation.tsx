@@ -50,6 +50,7 @@ export function PaimonAnimation({ animation, className, onAnimationComplete, onP
     const canReuseCachedImage = cachedImage && (!cachedImage.complete || cachedImage.naturalWidth > 0)
     const image = canReuseCachedImage ? cachedImage : new Image()
     sheetImagesRef.current[animation] = image
+    image.fetchPriority = 'low'
 
     if (image.complete && image.naturalWidth > 0) {
       setLoadedAnimation(animation)
@@ -165,7 +166,7 @@ export function PaimonAnimation({ animation, className, onAnimationComplete, onP
   const style = { '--paimon-visible': visible ? 1 : 0 } as CSSProperties
   return (
     <div className={`${styles.character} ${className ?? ''}`} style={style} aria-hidden="true" onPointerEnter={onPointerEnter}>
-      {!isReady && <img className={styles.fallback} src={fallbackImage} alt="" />}
+      {!isReady && <img className={styles.fallback} src={fallbackImage} alt="" fetchPriority="low" />}
       <canvas ref={canvasRef} className={`${styles.canvas} ${isReady ? styles.canvasReady : ''}`} />
     </div>
   )

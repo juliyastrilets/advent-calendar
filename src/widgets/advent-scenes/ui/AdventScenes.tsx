@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { BackButton } from '../../../shared/ui/back-button'
 import roomBackgroundWithFireplace from '../../../shared/assets/generated/scene-02-room-fireplace-base-no-snow.jpg'
+import ventiSpriteSheet from '../../../shared/assets/generated/venti/venti-idle-spritesheet.png'
+import ventiFirstFrame from '../../../shared/assets/generated/venti/venti-idle-first-frame.png'
 import finaleNewYearBackground from '../../../shared/assets/generated/finale-snowy-courtyard-background.png'
 import finaleCharactersAnimation from '../../../shared/assets/generated/finale-characters-toast-animation.webp'
 import finaleCharactersPoster from '../../../shared/assets/generated/finale-characters-toast-poster.png'
@@ -61,6 +63,14 @@ const finaleGreetingLines = [
   'самых заветных желаний!',
 ] as const
 
+function preloadImages(sources: string[]) {
+  for (const src of sources) {
+    const image = new Image()
+    image.fetchPriority = 'low'
+    image.src = src
+  }
+}
+
 export interface ParallaxOffset {
   x: number
   y: number
@@ -108,33 +118,36 @@ export function DoorScene({
   }, [isInviting, welcomeComplete])
 
   useEffect(() => {
+    if (!isHandleEnabled) return
+
     const audio = musicRef.current
     if (!audio) return
 
     let isMounted = true
-    audio.volume = 0.28
-    void audio.play().then(
-      () => {
-        if (isMounted) setMusicPlaying(true)
-      },
-      () => {
-        if (isMounted) setMusicPlaying(false)
-      },
-    )
+    const timer = window.setTimeout(() => {
+      audio.volume = 0.28
+      void audio.play().then(
+        () => {
+          if (isMounted) setMusicPlaying(true)
+        },
+        () => {
+          if (isMounted) setMusicPlaying(false)
+        },
+      )
+    }, 500)
 
     return () => {
       isMounted = false
+      window.clearTimeout(timer)
       audio.pause()
       audio.currentTime = 0
     }
-  }, [])
+  }, [isHandleEnabled])
 
   useEffect(() => {
     if (!isHandleEnabled) return
 
-    const image = new Image()
-    image.fetchPriority = 'low'
-    image.src = doorOpeningBackground
+    preloadImages([doorOpeningBackground, roomBackgroundWithFireplace, ventiFirstFrame, ventiSpriteSheet])
   }, [isHandleEnabled])
 
   function toggleMusic() {
@@ -169,8 +182,8 @@ export function DoorScene({
       className={`${styles.scene} ${isOpening ? styles.doorSceneOpening : ''}`}
       style={getMotionStyle(motion)}
     >
-      <audio ref={musicRef} src={winterDoorMusic} loop preload="auto" aria-hidden="true" />
-      <audio ref={doorCreakRef} src={doorCreak} preload="auto" aria-hidden="true" />
+      <audio ref={musicRef} src={winterDoorMusic} loop preload="none" aria-hidden="true" />
+      <audio ref={doorCreakRef} src={doorCreak} preload="none" aria-hidden="true" />
       <img
         className={`${styles.background} ${styles.staticBackground}`}
         src={doorBackground}
@@ -202,8 +215,8 @@ export function DoorScene({
         className={`${styles.lanternGlow} ${styles.rightLanternGlow}`}
         aria-hidden="true"
       />
-      <img className={`${styles.doorLantern} ${styles.leftDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" />
-      <img className={`${styles.doorLantern} ${styles.rightDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" />
+      <img className={`${styles.doorLantern} ${styles.leftDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
+      <img className={`${styles.doorLantern} ${styles.rightDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
       <div className={`${styles.doorAssembly} ${isOpening ? styles.doorOpening : ''}`}>
         <img className={styles.door} src={doorSprite} alt="" />
         <button
@@ -252,7 +265,7 @@ export function DoorScene({
           aria-label="Реплика Паймон"
           aria-hidden={!dialogueVisible}
         >
-          <img className={styles.speechFrame} src={speechFrame} alt="" aria-hidden="true" />
+          <img className={styles.speechFrame} src={speechFrame} alt="" aria-hidden="true" fetchPriority="low" />
           <p aria-hidden="true">
             <span className={styles.speechText}>
               {Array.from(dialogue).map((character, index) => (
@@ -267,7 +280,7 @@ export function DoorScene({
           </span>
         </section>
       )}
-      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" />
+      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" fetchPriority="low" />
       <button
         className={`${styles.musicToggle} ${musicPlaying ? styles.musicPlaying : ''}`}
         type="button"
@@ -304,9 +317,16 @@ export function RoomScene({
   onOpenEnvelope,
   onToggleMusic,
 }: RoomSceneProps) {
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      preloadImages([letterBackground, santaLetterFrame, letterGifts])
+    }, 900)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <div className={`${styles.scene} ${styles.roomReveal}`} style={getMotionStyle(motion)}>
-      <img className={`${styles.background} ${styles.staticBackground}`} src={roomBackgroundWithFireplace} alt="" />
+      <img className={`${styles.background} ${styles.staticBackground}`} src={roomBackgroundWithFireplace} alt="" fetchPriority="high" />
       <RoomWindowSnowfall />
       <span className={`${styles.roomCandleGlow} ${styles.roomCandleGlowLeft}`} aria-hidden="true" />
       <span className={`${styles.roomCandleGlow} ${styles.roomCandleGlowRight}`} aria-hidden="true" />
@@ -341,7 +361,7 @@ export function RoomScene({
           className={styles.roomDialogue}
           aria-label={isPromptVisible ? 'Подсказка Венти' : 'Реплика Венти'}
         >
-          <img className={styles.speechFrame} src={speechFrame} alt="" aria-hidden="true" />
+          <img className={styles.speechFrame} src={speechFrame} alt="" aria-hidden="true" fetchPriority="low" />
           <p aria-hidden="true">
             <span className={styles.roomDialogueText}>{dialogue}</span>
           </p>
@@ -360,7 +380,7 @@ export function RoomScene({
         <img className={styles.envelope} src={envelopeSprite} alt="" />
         <span className={styles.envelopeShimmer} aria-hidden="true" />
       </button>
-      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" />
+      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" fetchPriority="low" />
       <div className={styles.roomTransitionCurtain} aria-hidden="true" />
     </div>
   )
@@ -371,9 +391,23 @@ interface LetterSceneProps extends SceneMotionProps {
 }
 
 export function LetterScene({ motion, onStartCalendar }: LetterSceneProps) {
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      preloadImages([
+        calendarBackground,
+        lanternPendulum,
+        fireplaceFlame,
+        paimonSprite,
+        snowSparkles,
+        snowfallTile,
+      ])
+    }, 900)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <div className={`${styles.scene} ${styles.letterScene}`} style={getMotionStyle(motion)}>
-      <img className={styles.background} src={letterBackground} alt="" />
+      <img className={styles.background} src={letterBackground} alt="" fetchPriority="high" />
       <div
         className={`${styles.fallingSnow} ${styles.snowfallFar}`}
         style={{ backgroundImage: `url(${snowfallTile})` }}
@@ -449,7 +483,7 @@ export function LetterScene({ motion, onStartCalendar }: LetterSceneProps) {
         style={{ backgroundImage: `url(${snowfallTile})` }}
         aria-hidden="true"
       />
-      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" />
+      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" fetchPriority="low" />
     </div>
   )
 }
@@ -467,13 +501,16 @@ export function CalendarScene({ children, isOpening }: CalendarSceneProps) {
     const audio = musicRef.current
     if (!audio) return
 
-    audio.volume = 0.28
-    void audio.play().then(
-      () => setIsMusicPlaying(true),
-      () => setIsMusicPlaying(false),
-    )
+    const timer = window.setTimeout(() => {
+      audio.volume = 0.28
+      void audio.play().then(
+        () => setIsMusicPlaying(true),
+        () => setIsMusicPlaying(false),
+      )
+    }, 1200)
 
     return () => {
+      window.clearTimeout(timer)
       audio.pause()
       audio.currentTime = 0
     }
@@ -498,21 +535,22 @@ export function CalendarScene({ children, isOpening }: CalendarSceneProps) {
 
   return (
     <div className={`${styles.scene} ${isOpening ? styles.calendarOpening : ''}`}>
-      <audio ref={musicRef} src={calendarMusic} loop preload="auto" aria-hidden="true" />
+      <audio ref={musicRef} src={calendarMusic} loop preload="none" aria-hidden="true" />
       <img
         className={`${styles.background} ${styles.calendarBackground}`}
         src={calendarBackground}
         alt=""
+        fetchPriority="high"
       />
       <div className={styles.fireplaceGlow} aria-hidden="true" />
-      <img className={styles.fireplaceFlame} src={fireplaceFlame} alt="" aria-hidden="true" />
+      <img className={styles.fireplaceFlame} src={fireplaceFlame} alt="" aria-hidden="true" fetchPriority="low" />
       <div className={styles.calendarOrnament} aria-hidden="true" />
       <div className={`${styles.calendarLanternGlow} ${styles.calendarLanternGlowLeft}`} aria-hidden="true" />
       <div className={`${styles.calendarLanternGlow} ${styles.calendarLanternGlowRight}`} aria-hidden="true" />
       <div className={`${styles.calendarLanternGlow} ${styles.calendarLanternGlowWindow}`} aria-hidden="true" />
-      <img className={styles.calendarLanternSprite} src={lanternPendulum} alt="" aria-hidden="true" />
-      <img className={styles.calendarLanternSpriteRight} src={lanternPendulum} alt="" aria-hidden="true" />
-      <img className={styles.calendarLanternSpriteWindow} src={lanternPendulum} alt="" aria-hidden="true" />
+      <img className={styles.calendarLanternSprite} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
+      <img className={styles.calendarLanternSpriteRight} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
+      <img className={styles.calendarLanternSpriteWindow} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
       <div
         className={`${styles.fallingSnow} ${styles.snowfallFar} ${styles.calendarSnowfall} ${styles.calendarSnowfallFar}`}
         style={{ backgroundImage: `url(${snowfallTile})` }}
@@ -525,8 +563,8 @@ export function CalendarScene({ children, isOpening }: CalendarSceneProps) {
       />
       {isOpening && <div className={styles.calendarTransitionBackdrop} aria-hidden="true" />}
       {children}
-      <img className={styles.calendarPaimon} src={paimonSprite} alt="Паймон сопровождает календарь" />
-      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" />
+      <img className={styles.calendarPaimon} src={paimonSprite} alt="Паймон сопровождает календарь" fetchPriority="low" />
+      <img className={styles.sparkles} src={snowSparkles} alt="" aria-hidden="true" fetchPriority="low" />
       <button
         className={`${styles.musicToggle} ${styles.calendarMusicToggle} ${isMusicPlaying ? styles.musicPlaying : ''}`}
         type="button"

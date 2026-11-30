@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import spriteSheet from '../../../shared/assets/generated/venti/venti-idle-spritesheet.png'
-import fallbackImage from '../../../shared/assets/generated/venti-seated-sprite.png'
+import fallbackImage from '../../../shared/assets/generated/venti/venti-idle-first-frame.png'
 import styles from './AdventScenes.module.css'
 
 const FRAME_WIDTH = 295
