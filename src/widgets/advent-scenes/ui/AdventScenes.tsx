@@ -112,7 +112,8 @@ export function DoorScene({
   const [isDoorBackgroundReady, setIsDoorBackgroundReady] = useState(false)
   const [isDoorImageReady, setIsDoorImageReady] = useState(false)
   const [isHandleImageReady, setIsHandleImageReady] = useState(false)
-  const isDoorInteractiveReady = isDoorBackgroundReady && isDoorImageReady && isHandleImageReady
+  const isDoorSceneReady = isDoorBackgroundReady && isDoorImageReady
+  const isDoorInteractiveReady = isDoorSceneReady && isHandleImageReady
 
   const handlePaimonAnimationComplete = useCallback(() => {
     setWelcomeComplete(true)
@@ -184,7 +185,7 @@ export function DoorScene({
 
   return (
     <div
-      className={`${styles.scene} ${isOpening ? styles.doorSceneOpening : ''} ${isDoorBackgroundReady ? styles.doorBackgroundLoaded : ''}`}
+      className={`${styles.scene} ${isOpening ? styles.doorSceneOpening : ''} ${isDoorSceneReady ? styles.doorBackgroundLoaded : ''}`}
       style={getMotionStyle(motion)}
     >
       <audio ref={musicRef} src={winterDoorMusic} loop preload="none" aria-hidden="true" />
@@ -197,7 +198,7 @@ export function DoorScene({
         fetchPriority="high"
       />
       <img
-        className={`${styles.background} ${styles.staticBackground} ${styles.doorBackground} ${isDoorBackgroundReady ? styles.doorBackgroundReady : ''}`}
+        className={`${styles.background} ${styles.staticBackground} ${styles.doorBackground} ${isDoorSceneReady ? styles.doorBackgroundReady : ''}`}
         src={doorBackground}
         alt=""
         decoding="async"
@@ -233,7 +234,7 @@ export function DoorScene({
       <img className={`${styles.doorLantern} ${styles.rightDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
       <div className={`${styles.doorAssembly} ${isOpening ? styles.doorOpening : ''}`}>
         <img
-          className={`${styles.door} ${isDoorBackgroundReady && isDoorImageReady ? styles.doorReady : ''}`}
+          className={`${styles.door} ${isDoorSceneReady ? styles.doorReady : ''}`}
           src={doorSprite}
           alt=""
           decoding="async"
