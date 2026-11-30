@@ -129,6 +129,14 @@ export function DoorScene({
     }
   }, [])
 
+  useEffect(() => {
+    if (!isHandleEnabled) return
+
+    const image = new Image()
+    image.fetchPriority = 'low'
+    image.src = doorOpeningBackground
+  }, [isHandleEnabled])
+
   function toggleMusic() {
     const audio = musicRef.current
     if (!audio) return
@@ -167,13 +175,17 @@ export function DoorScene({
         className={`${styles.background} ${styles.staticBackground}`}
         src={doorBackground}
         alt=""
+        fetchPriority="high"
       />
-      <img
-        className={`${styles.background} ${styles.staticBackground} ${styles.doorOpeningBackground} ${isOpening ? styles.doorOpeningBackgroundVisible : ''}`}
-        src={doorOpeningBackground}
-        alt=""
-        aria-hidden="true"
-      />
+      {isOpening && (
+        <img
+          className={`${styles.background} ${styles.staticBackground} ${styles.doorOpeningBackground} ${styles.doorOpeningBackgroundVisible}`}
+          src={doorOpeningBackground}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+        />
+      )}
       <span
         className={`${styles.lanternShade} ${styles.leftLanternShade}`}
         aria-hidden="true"

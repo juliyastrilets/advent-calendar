@@ -31,47 +31,45 @@ const ANIMATIONS: Record<PaimonAnimationState, { frames: number; loop: boolean; 
   pointing: { frames: 8, loop: false },
 }
 
+const ANIMATION_SHEETS: Record<PaimonAnimationState, string> = {
+  idle: idleSheet,
+  welcome: welcomeSheet,
+  pointing: pointingSheet,
+}
+
 export function PaimonAnimation({ animation, className, onAnimationComplete, onPointerEnter, visible }: PaimonAnimationProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const sheetImagesRef = useRef<Record<PaimonAnimationState, HTMLImageElement | null>>({
-    idle: null,
-    welcome: null,
-    pointing: null,
-  })
-  const [isReady, setIsReady] = useState(false)
+  const sheetImagesRef = useRef<Partial<Record<PaimonAnimationState, HTMLImageElement>>>({})
+  const [loadedAnimation, setLoadedAnimation] = useState<PaimonAnimationState | null>(null)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const isReady = loadedAnimation === animation
 
   useEffect(() => {
-    const canvases = [idleSheet, welcomeSheet, pointingSheet].map((src) => {
-      const image = new Image()
-      image.src = src
-      return image
-    })
-    sheetImagesRef.current = {
-      idle: canvases[0],
-      welcome: canvases[1],
-      pointing: canvases[2],
-    }
     let mounted = true
-    void Promise.all(canvases.map((image) => new Promise<void>((resolve, reject) => {
-      if (image.complete && image.naturalWidth > 0) {
-        resolve()
-        return
+    const cachedImage = sheetImagesRef.current[animation]
+    const canReuseCachedImage = cachedImage && (!cachedImage.complete || cachedImage.naturalWidth > 0)
+    const image = canReuseCachedImage ? cachedImage : new Image()
+    sheetImagesRef.current[animation] = image
+
+    if (image.complete && image.naturalWidth > 0) {
+      setLoadedAnimation(animation)
+    } else {
+      setLoadedAnimation(null)
+      image.onload = () => {
+        if (mounted) setLoadedAnimation(animation)
       }
-      image.onload = () => resolve()
-      image.onerror = () => reject(new Error(`Не удалось загрузить кадры Паймон: ${image.src}`))
-    }))).then(() => {
-      if (mounted) setIsReady(true)
-    }).catch((error: unknown) => {
-      console.error(error)
-    })
+      image.onerror = () => {
+        console.error(`Не удалось загрузить кадры Паймон: ${image.src}`)
+      }
+      if (!canReuseCachedImage) image.src = ANIMATION_SHEETS[animation]
+    }
 
     return () => {
       mounted = false
-      canvases.forEach((image) => { image.src = '' })
-      sheetImagesRef.current = { idle: null, welcome: null, pointing: null }
+      image.onload = null
+      image.onerror = null
     }
-  }, [])
+  }, [animation])
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
