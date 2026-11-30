@@ -87,9 +87,7 @@ type DoorDialoguePhase =
 
 function getCurrentCalendarDate(): CalendarDate {
   const actualDate = getMoscowDate()
-  const previewDate = parsePreviewDate(
-    import.meta.env.DEV ? new URLSearchParams(window.location.search).get('previewDate') : null,
-  )
+  const previewDate = parsePreviewDate(new URLSearchParams(window.location.search).get('previewDate'))
 
   return previewDate ?? actualDate
 }
