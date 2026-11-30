@@ -4,7 +4,7 @@ import { BackButton } from '../../../shared/ui/back-button'
 import roomBackgroundWithFireplace from '../../../shared/assets/generated/scene-02-room-fireplace-base-no-snow.jpg'
 import ventiSpriteSheet from '../../../shared/assets/generated/venti/venti-idle-spritesheet.png'
 import ventiFirstFrame from '../../../shared/assets/generated/venti/venti-idle-first-frame.png'
-import finaleNewYearBackground from '../../../shared/assets/generated/finale-snowy-courtyard-background.png'
+import finaleNewYearBackground from '../../../shared/assets/generated/finale-snowy-courtyard-background.jpg'
 import finaleCharactersAnimation from '../../../shared/assets/generated/finale-characters-toast-animation.webp'
 import finaleCharactersPoster from '../../../shared/assets/generated/finale-characters-toast-poster.png'
 import finaleTableForeground from '../../../shared/assets/generated/finale-table-foreground.png'
@@ -590,22 +590,30 @@ export function CalendarScene({ children, isOpening }: CalendarSceneProps) {
 export function FinaleScene() {
   const musicRef = useRef<HTMLAudioElement>(null)
   const [isMusicPlaying, setIsMusicPlaying] = useState(false)
+  const [isBackgroundReady, setIsBackgroundReady] = useState(false)
+  const [isForegroundReady, setIsForegroundReady] = useState(false)
+  const [isCharacterPosterReady, setIsCharacterPosterReady] = useState(false)
+  const [isCharacterAnimationReady, setIsCharacterAnimationReady] = useState(false)
+  const isFinaleArtworkReady = isBackgroundReady && isForegroundReady
 
   useEffect(() => {
     const audio = musicRef.current
-    if (!audio) return
+    if (!audio || !isFinaleArtworkReady) return
 
-    audio.volume = 0.28
-    void audio.play().then(
-      () => setIsMusicPlaying(true),
-      () => setIsMusicPlaying(false),
-    )
+    const timer = window.setTimeout(() => {
+      audio.volume = 0.28
+      void audio.play().then(
+        () => setIsMusicPlaying(true),
+        () => setIsMusicPlaying(false),
+      )
+    }, 1200)
 
     return () => {
+      window.clearTimeout(timer)
       audio.pause()
       audio.currentTime = 0
     }
-  }, [])
+  }, [isFinaleArtworkReady])
 
   function toggleMusic() {
     const audio = musicRef.current
@@ -624,38 +632,21 @@ export function FinaleScene() {
     )
   }
 
-  const greetingLines = finaleGreetingLines.map((line, lineIndex) => {
-    const characterOffset = finaleGreetingLines
-      .slice(0, lineIndex)
-      .reduce((count, previousLine) => count + Array.from(previousLine).length, 0)
-
-    return (
-      <span className={styles.finaleGreetingLine} key={lineIndex}>
-        {Array.from(line, (character, characterIndex) => {
-          const currentIndex = characterOffset + characterIndex
-
-          return (
-            <span
-              className={styles.finaleGreetingLetter}
-              key={characterIndex}
-              style={{ animationDelay: `${currentIndex * 45}ms` }}
-              aria-hidden="true"
-            >
-              {character === ' ' ? '\u00a0' : character}
-            </span>
-          )
-        })}
-      </span>
-    )
-  })
+  const greetingLines = finaleGreetingLines.map((line) => (
+    <span className={styles.finaleGreetingLine} key={line} aria-hidden="true">
+      {line}
+    </span>
+  ))
 
   return (
     <div className={`${styles.scene} ${styles.finale}`}>
-      <audio ref={musicRef} src={finaleMusic} loop preload="auto" aria-hidden="true" />
+      <audio ref={musicRef} src={finaleMusic} loop preload="none" aria-hidden="true" />
       <img
-        className={styles.finaleArtwork}
+        className={`${styles.finaleArtwork} ${isBackgroundReady ? styles.finaleArtworkReady : ''}`}
         src={finaleNewYearBackground}
         alt="Новогодний заснеженный двор с украшенной ёлкой"
+        fetchPriority="high"
+        onLoad={() => setIsBackgroundReady(true)}
       />
       <FinaleFireworks />
       <div
@@ -663,19 +654,35 @@ export function FinaleScene() {
         style={{ backgroundImage: `url(${snowfallTile})` }}
         aria-hidden="true"
       />
-      <picture className={styles.finaleCharacters}>
-        <source media="(prefers-reduced-motion: reduce)" srcSet={finaleCharactersPoster} />
-        <source type="image/webp" srcSet={finaleCharactersAnimation} />
-        <img src={finaleCharactersPoster} alt="" aria-hidden="true" />
-      </picture>
+      <div className={`${styles.finaleCharacters} ${isCharacterPosterReady ? styles.finaleCharactersReady : ''}`} aria-hidden="true">
+        <img
+          className={styles.finaleCharactersPoster}
+          src={finaleCharactersPoster}
+          alt=""
+          fetchPriority="low"
+          onLoad={() => setIsCharacterPosterReady(true)}
+        />
+        <picture className={`${styles.finaleCharactersAnimation} ${isCharacterAnimationReady ? styles.finaleCharactersAnimationReady : ''}`}>
+          <source media="(prefers-reduced-motion: reduce)" srcSet={finaleCharactersPoster} />
+          <source type="image/webp" srcSet={finaleCharactersAnimation} />
+          <img
+            src={finaleCharactersPoster}
+            alt=""
+            fetchPriority="low"
+            onLoad={() => setIsCharacterAnimationReady(true)}
+          />
+        </picture>
+      </div>
       <img
-        className={styles.finaleForeground}
+        className={`${styles.finaleForeground} ${isFinaleArtworkReady ? styles.finaleForegroundReady : ''}`}
         src={finaleTableForeground}
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
+        onLoad={() => setIsForegroundReady(true)}
       />
       <p
-        className={`${styles.finaleGreeting} ${styles.finaleGreetingVisible}`}
+        className={`${styles.finaleGreeting} ${isFinaleArtworkReady ? styles.finaleGreetingVisible : ''}`}
         aria-label={finaleGreetingLines.join(' ')}
       >
         {greetingLines}

@@ -1049,14 +1049,45 @@
   height: 100%;
   object-fit: fill;
   object-position: center;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.finaleArtworkReady {
+  opacity: 1;
 }
 
 .finaleCharacters {
   position: absolute;
   z-index: -2;
   inset: 0;
-  transform: translate(-8%, -70px);
+  transform: translate(-8%, -7vh);
   pointer-events: none;
+}
+
+.finaleCharactersPoster,
+.finaleCharactersAnimation {
+  position: absolute;
+  inset: 0;
+}
+
+.finaleCharactersPoster {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.finaleCharactersReady .finaleCharactersPoster {
+  opacity: 1;
+}
+
+.finaleCharactersAnimation {
+  display: block;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.finaleCharactersAnimationReady {
+  opacity: 1;
 }
 
 .finaleCharacters img {
@@ -1074,6 +1105,12 @@
   height: 100%;
   object-fit: fill;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.finaleForegroundReady {
+  opacity: 1;
 }
 
 .finaleGreeting {
@@ -1099,37 +1136,23 @@
 
 .finaleGreetingLine {
   display: block;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
 }
 
-.finaleGreetingLetter {
-  display: inline-block;
-  color: #800d0d;
-  opacity: 0;
-  text-shadow: 0 0 12px rgb(255 215 125 / 88%), 0 0 24px rgb(255 190 70 / 56%);
-  transform: translateY(5px);
-}
-
-.finaleGreetingVisible .finaleGreetingLetter {
-  animation: finaleGreetingReveal 650ms ease-out both;
+.finaleGreetingVisible .finaleGreetingLine {
+  animation: finaleGreetingReveal 280ms ease-out both;
 }
 
 @keyframes finaleGreetingReveal {
-  0% {
-    color: #ffe4a0;
+  from {
     opacity: 0;
-    text-shadow: 0 0 12px rgb(255 215 125 / 88%), 0 0 24px rgb(255 190 70 / 56%);
     transform: translateY(5px);
   }
 
-  28% {
+  to {
     opacity: 1;
-  }
-
-  100% {
-    color: #800d0d;
-    opacity: 1;
-    text-shadow: 0 0 0 rgb(255 215 125 / 0%);
     transform: translateY(0);
   }
 }
@@ -1540,12 +1563,17 @@
     background-position: center, 0 0;
   }
 
-  .finaleGreetingVisible .finaleGreetingLetter {
+  .finaleGreetingVisible .finaleGreetingLine {
     animation: none;
-    color: #800d0d;
     opacity: 1;
-    text-shadow: none;
     transform: none;
+  }
+
+  .finaleArtwork,
+  .finaleCharactersPoster,
+  .finaleCharactersAnimation,
+  .finaleForeground {
+    transition: none;
   }
 
 }
