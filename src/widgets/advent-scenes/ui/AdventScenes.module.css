@@ -184,7 +184,7 @@
   transition: opacity 180ms ease-out;
 }
 
-.doorSceneReady .doorBackgroundPlaceholder {
+.doorBackgroundLoaded .doorBackgroundPlaceholder {
   opacity: 0;
 }
 

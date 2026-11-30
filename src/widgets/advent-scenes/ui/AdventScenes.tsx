@@ -112,7 +112,7 @@ export function DoorScene({
   const [isDoorBackgroundReady, setIsDoorBackgroundReady] = useState(false)
   const [isDoorImageReady, setIsDoorImageReady] = useState(false)
   const [isHandleImageReady, setIsHandleImageReady] = useState(false)
-  const isDoorSceneReady = isDoorBackgroundReady && isDoorImageReady && isHandleImageReady
+  const isDoorInteractiveReady = isDoorBackgroundReady && isDoorImageReady && isHandleImageReady
 
   const handlePaimonAnimationComplete = useCallback(() => {
     setWelcomeComplete(true)
@@ -184,7 +184,7 @@ export function DoorScene({
 
   return (
     <div
-      className={`${styles.scene} ${isOpening ? styles.doorSceneOpening : ''} ${isDoorSceneReady ? styles.doorSceneReady : ''}`}
+      className={`${styles.scene} ${isOpening ? styles.doorSceneOpening : ''} ${isDoorBackgroundReady ? styles.doorBackgroundLoaded : ''}`}
       style={getMotionStyle(motion)}
     >
       <audio ref={musicRef} src={winterDoorMusic} loop preload="none" aria-hidden="true" />
@@ -197,7 +197,7 @@ export function DoorScene({
         fetchPriority="high"
       />
       <img
-        className={`${styles.background} ${styles.staticBackground} ${styles.doorBackground} ${isDoorSceneReady ? styles.doorBackgroundReady : ''}`}
+        className={`${styles.background} ${styles.staticBackground} ${styles.doorBackground} ${isDoorBackgroundReady ? styles.doorBackgroundReady : ''}`}
         src={doorBackground}
         alt=""
         decoding="async"
@@ -233,7 +233,7 @@ export function DoorScene({
       <img className={`${styles.doorLantern} ${styles.rightDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
       <div className={`${styles.doorAssembly} ${isOpening ? styles.doorOpening : ''}`}>
         <img
-          className={`${styles.door} ${isDoorSceneReady ? styles.doorReady : ''}`}
+          className={`${styles.door} ${isDoorBackgroundReady && isDoorImageReady ? styles.doorReady : ''}`}
           src={doorSprite}
           alt=""
           decoding="async"
@@ -241,10 +241,10 @@ export function DoorScene({
           onLoad={() => setIsDoorImageReady(true)}
         />
         <button
-          className={`${styles.handleButton} ${isDoorSceneReady ? styles.handleVisible : ''} ${isHandleEnabled && isDoorSceneReady ? styles.handleEnabled : ''}`}
+          className={`${styles.handleButton} ${isDoorInteractiveReady ? styles.handleVisible : ''} ${isHandleEnabled && isDoorInteractiveReady ? styles.handleEnabled : ''}`}
           type="button"
           aria-label="Нажми на ручку двери"
-          disabled={!isHandleEnabled || !isDoorSceneReady}
+          disabled={!isHandleEnabled || !isDoorInteractiveReady}
           onClick={handleDoorClick}
         >
           <img
