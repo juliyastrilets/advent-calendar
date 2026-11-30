@@ -498,6 +498,12 @@
   height: 98%;
   object-fit: fill;
   top: -20px;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.doorReady {
+  opacity: 1;
 }
 
 .doorOpening {

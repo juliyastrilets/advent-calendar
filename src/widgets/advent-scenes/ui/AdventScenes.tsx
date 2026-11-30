@@ -108,6 +108,7 @@ export function DoorScene({
   const doorCreakRef = useRef<HTMLAudioElement>(null)
   const [musicPlaying, setMusicPlaying] = useState(false)
   const [welcomeComplete, setWelcomeComplete] = useState(false)
+  const [isDoorImageReady, setIsDoorImageReady] = useState(false)
 
   const handlePaimonAnimationComplete = useCallback(() => {
     setWelcomeComplete(true)
@@ -218,18 +219,26 @@ export function DoorScene({
       <img className={`${styles.doorLantern} ${styles.leftDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
       <img className={`${styles.doorLantern} ${styles.rightDoorLantern}`} src={lanternPendulum} alt="" aria-hidden="true" fetchPriority="low" />
       <div className={`${styles.doorAssembly} ${isOpening ? styles.doorOpening : ''}`}>
-        <img className={styles.door} src={doorSprite} alt="" />
+        <img
+          className={`${styles.door} ${isDoorImageReady ? styles.doorReady : ''}`}
+          src={doorSprite}
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          onLoad={() => setIsDoorImageReady(true)}
+        />
         <button
-          className={`${styles.handleButton} ${isHandleEnabled ? styles.handleEnabled : ''}`}
+          className={`${styles.handleButton} ${isHandleEnabled && isDoorImageReady ? styles.handleEnabled : ''}`}
           type="button"
           aria-label="Нажми на ручку двери"
-          disabled={!isHandleEnabled}
+          disabled={!isHandleEnabled || !isDoorImageReady}
           onClick={handleDoorClick}
         >
           <img
             className={`${styles.handle} ${isOpening ? styles.handleTurning : ''}`}
             src={handleSprite}
             alt=""
+            fetchPriority="high"
           />
         </button>
       </div>
